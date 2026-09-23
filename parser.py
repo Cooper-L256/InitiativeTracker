@@ -2,20 +2,19 @@
 Tokenizes user input and separates command types for commands.py.
 """
 
-import registry
+from registry import Registry
 
 class Parser:
-    def parse(cmd):
-        tokens = cmd.split("")
+    @classmethod
+    def parse(cls, cmd):
+        tokens = cmd.split(" ")
         type = ""
 
         if tokens[0] == "new" or tokens[0] == "del":
                 type = "management"
-        elif tokens[0] == "roll":
+        elif tokens[0] == "r":
             type = "roll"
-        elif tokens[0] in registry.get_init_list():
+        elif tokens[0] in Registry.get_init_list():
             type = "attribute"
-        else:
-            type = "invalid"
 
-            return tokens, type
+        return tokens, type
