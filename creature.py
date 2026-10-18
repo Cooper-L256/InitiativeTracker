@@ -7,19 +7,19 @@ class Creature:
         self.name, self.ac, self.hp, self.cons, self.init = name, ac, hp, cons, init
         if src_dict != None:
             self.name, self.ac, self.hp, self.cons, self.init = src_dict["name"], src_dict[:ac], src_dict["hp"], src_dict["cons"], src_dict["init"]
-        def getName(self):
+        def get_name(self):
             return self.name
-        def setName(self, name):
+        def set_name(self, name):
             self.name = name
-            def getAC(self):
+            def get_AC(self):
                 return self.ac
-            def setAC(self, ac):
+            def set_AC(self, ac):
                 self.ac = ac
-            def getHP(self):
+            def get_HP(self):
                 return self.hp
-            def setHP(self, hp):
+            def set_HP(self, hp):
                 self.hp = hp
-                def getInit(self):
+                def get_init(self):
                     return self.__init__
         def get_conditions(self):
             return cons

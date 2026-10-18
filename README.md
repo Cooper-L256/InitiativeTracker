@@ -8,6 +8,9 @@
 - [x] registry.py
 
 ## Commands
+
+Any integer value can be exchanged for a dice code in the format ([int: qty])d[int: sides](+/-[int: mod])
+
 stop
     
 ## Management Commands
@@ -28,11 +31,3 @@ load [str: file name]
 [str: name] | Prints full creature summary
 [str: name] {ac/con/hp/init} | Prints the corresponding value of each creature attribute
 [str: name] {ac/con/hp} {add/rem/set} [int/str: value/condition] | Adds, removes, or sets a value from a creature attribute.
- 
- ## Roll Commands
-r [int: qty]d[int: sides]
--m [int: modifier]
-ra [int: qty]d[int: sides]
--m [int: modifier]
-rd [int: qty]d[int: sides]
--m [int: modifier]

@@ -1,20 +1,20 @@
-"""
-Tokenizes user input and separates command types for commands.py.
-"""
+import re
+from dice_roller import roll
 
-from registry import Registry
+def parse_rolls(cmd):
+    dice_pattern = re.compile(r'(\d*)d(\d+)([+-]\d+)?')
+    new_cmd = dice_pattern.sub(roll, cmd)
+    
+    return new_cmd
 
-class Parser:
-    @classmethod
-    def parse(cls, cmd):
-        tokens = cmd.split(" ")
-        type = ""
+def tokenize(cmd):
+    tokens = parse_rolls(cmd).split(" ")
 
-        if tokens[0] == "new" or tokens[0] == "del":
-                type = "management"
-        elif tokens[0] == "r":
-            type = "roll"
-        elif tokens[0] in Registry.get_init_list():
-            type = "attribute"
+    return tokens
 
-        return tokens, type
+def parse(tokens):
+    cmd = tokens[0]
+
+    tokens.pop(0)
+
+    return cmd, tokens

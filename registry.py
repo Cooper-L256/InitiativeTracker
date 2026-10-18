@@ -2,38 +2,41 @@
 Contains the creature registry and methods to manipulate it.
 """
 
-import creature
+from creature import Creature
 import json
 
 class Registry:
-    init_list = []
+    def __init__(self):
+        self.init_list = []
 
-    @classmethod
-    def get_init_list(cls):
-        return cls.init_list
+    def get_init_list(self):
+        return self.init_list
 
-    @classmethod
-    def add_item(cls, creature):
-        cls.init_list.append(creature)
+    def get_names(self):
+        names = []
 
-    @classmethod
-    def remove_item(cls, creature):
-        cls.init_list.remove(creature)
+        for creature in self.init_list:
+            names.append(creature.get_name())
 
-    @classmethod
-    def reorder_list(cls):
-        cls.init_list.sort()
+        return names
 
-    @classmethod
-    def save_initiative(cls, file_name):
+    def add_item(self, creature):
+        self.init_list.append(creature)
+
+    def remove_item(self, creature):
+        self.init_list.remove(creature)
+
+    def reorder_list(self):
+        self.init_list.sort()
+
+    def save_initiative(self, file_name):
         with open (f"save_files/{file_name}.json","w") as f:
-            for i in cls.init_list:
+            for i in self.init_list:
                 json.dump(i.to_dict(),f, indent = 2)
 
-    @classmethod
-    def load_initiative(cls, file_name):
-        cls.init_list.clear()
+    def load_initiative(self, file_name):
+        self.init_list.clear()
         with open (f"save_files/{file_name}.json", "r") as f:
             dict_list = json.load(f)
         for d in dict_list:     
-                cls.init_list.append(creature(d))
+                self.init_list.append(Creature(d["name"], d["ac"], d["hp"], d["conditions"], d["initiative"]))

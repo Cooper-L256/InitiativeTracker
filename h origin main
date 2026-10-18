@@ -1,0 +1,366 @@
+[33mcommit f0239eaed0dd178dc60912077b7c9b6e92dc5dde[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mMain[m[33m, [m[1;33mtag: [m[1;33mv0.1.0[m[33m)[m
+Author: Cooper Lauer <c2g-cooper@outlook,com>
+Date:   Tue Sep 22 21:33:49 2026 -0700
+
+    feat: Created the registry, parser, dice rolling functionality, and basic command handling features.
+
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 7af6d0d..501c2d7 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,13 +1,16 @@[m
+ # Cooper's InitiativeTracker2[m
+ ## Progress[m
+[31m-- [ ] commands.py[m
+[32m+[m[32m- [ ] command_handler.py[m
+ - [x] creature.py[m
+[31m-- [ ] diceroller.py[m
+[32m+[m[32m- [x] dice_roller.py[m
+ - [ ] main.py[m
+ - [x] parser.py[m
+[31m-- [ ] registry.py[m
+[32m+[m[32m- [x] registry.py[m
+ [m
+ ## Commands[m
+[32m+[m[32mstop[m
+[32m+[m[41m    [m
+[32m+[m[32m## Management Commands[m
+ new [str: name][m
+ -i [int: initiative value][m
+ -m [int: initiative modifier][m
+[36m@@ -17,9 +20,19 @@[m [mnew [str: name][m
+ [m
+ del [str: name][m
+ [m
+[32m+[m[32msave [str: file name][m
+[32m+[m
+[32m+[m[32mload [str: file name][m
+[32m+[m
+[32m+[m[32m## Attribute Commands[m
+ [str: name] | Prints full creature summary[m
+ [str: name] {ac/con/hp/init} | Prints the corresponding value of each creature attribute[m
+ [str: name] {ac/con/hp} {add/rem/set} [int/str: value/condition] | Adds, removes, or sets a value from a creature attribute.[m
+  [m
+[31m-roll [int: qty]d[int: sides][m
+[32m+[m[32m ## Roll Commands[m
+[32m+[m[32mr [int: qty]d[int: sides][m
+[32m+[m[32m-m [int: modifier][m
+[32m+[m[32mra [int: qty]d[int: sides][m
+ -m [int: modifier][m
+[32m+[m[32mrd [int: qty]d[int: sides][m
+[32m+[m[32m-m [int: modifier][m
+\ No newline at end of file[m
+[1mdiff --git a/__pycache__/command_handler.cpython-312.pyc b/__pycache__/command_handler.cpython-312.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..9d556cc[m
+Binary files /dev/null and b/__pycache__/command_handler.cpython-312.pyc differ
+[1mdiff --git a/__pycache__/creature.cpython-312.pyc b/__pycache__/creature.cpython-312.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..9e6b8c9[m
+Binary files /dev/null and b/__pycache__/creature.cpython-312.pyc differ
+[1mdiff --git a/__pycache__/dice_roller.cpython-312.pyc b/__pycache__/dice_roller.cpython-312.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..52747a8[m
+Binary files /dev/null and b/__pycache__/dice_roller.cpython-312.pyc differ
+[1mdiff --git a/__pycache__/parser.cpython-312.pyc b/__pycache__/parser.cpython-312.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..d35ec63[m
+Binary files /dev/null and b/__pycache__/parser.cpython-312.pyc differ
+[1mdiff --git a/__pycache__/registry.cpython-312.pyc b/__pycache__/registry.cpython-312.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..7efdb4d[m
+Binary files /dev/null and b/__pycache__/registry.cpython-312.pyc differ
+[1mdiff --git a/command_handler.py b/command_handler.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..5ed06d9[m
+[1m--- /dev/null[m
+[1m+++ b/command_handler.py[m
+[36m@@ -0,0 +1,53 @@[m
+[32m+[m[32m"""[m
+[32m+[m[32mTakes tokenized commands from parser.py and interprets them based on their command type as indicated by parser.py. Edits creature objects in the registry.[m
+[32m+[m[32m"""[m
+[32m+[m
+[32m+[m[32mimport creature[m
+[32m+[m[32mimport registry[m
+[32m+[m[32mfrom dice_roller import DiceRoller[m
+[32m+[m[32mfrom parser import Parser[m
+[32m+[m
+[32m+[m[32mclass CommandHandler:[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def exe_mgmt_cmd(cls, tokens):[m
+[32m+[m[32m        pass[m
+[32m+[m
+[32m+[m[32m        @classmethod[m
+[32m+[m[32m        def exe_attr_cmd(cls, tokens):[m
+[32m+[m[32m            pass[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def exe_roll_cmd(cls, tokens):[m
+[32m+[m[32m        qty = tokens[1].split("d")[0][m
+[32m+[m[32m        sides = tokens[1].split("d")[1][m
+[32m+[m[32m        if qty == "":[m
+[32m+[m[32m            qty = 1[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            qty = int(qty)[m
+[32m+[m[32m        if sides == "":[m
+[32m+[m[32m            print("Invalid Entry")[m
+[32m+[m[32m            return[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            sides = int(sides)[m
+[32m+[m[32m        mod = 0[m
+[32m+[m
+[32m+[m[32m        if "-m" in tokens:[m
+[32m+[m[32m            mod = int(tokens[tokens.index("-m") + 1])[m
+[32m+[m
+[32m+[m[32m        if len(tokens[0]) == 1:[m
+[32m+[m[32m            print(DiceRoller.roll(qty, sides, mod))[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def execute(cls, cmd):[m
+[32m+[m[32m        tokens, type = Parser.parse(cmd)[m
+[32m+[m
+[32m+[m[32m        if type == "management":[m
+[32m+[m[32m            pass[m
+[32m+[m[32m        elif type == "attribute":[m
+[32m+[m[32m            cls.exe_attr_cmd(tokens)[m
+[32m+[m[32m        elif type == "roll":[m
+[32m+[m[32m            cls.exe_roll_cmd(tokens)[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            print("Invalid Entry")[m
+[32m+[m
+[32m+[m[41m    [m
+\ No newline at end of file[m
+[1mdiff --git a/commands.py b/commands.py[m
+[1mdeleted file mode 100644[m
+[1mindex 06273df..0000000[m
+[1m--- a/commands.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,8 +0,0 @@[m
+[31m-"""[m
+[31m-Takes tokenized commands from parser.py and interprets them based on their command type as indicated by parser.py. Edits creature objects in the registry.[m
+[31m-"""[m
+[31m-[m
+[31m-import creature[m
+[31m-import registry[m
+[31m-[m
+[31m-class commands:[m
+\ No newline at end of file[m
+[1mdiff --git a/creature.py b/creature.py[m
+[1mindex 93cbdb3..36ec7a0 100644[m
+[1m--- a/creature.py[m
+[1m+++ b/creature.py[m
+[36m@@ -3,20 +3,31 @@[m [mRepresents a creature with a name, ac, hp, conditions, and an initiative value.[m
+ """[m
+ [m
+ class Creature:[m
+[31m-    def __init__(self, name, ac, hp, init):[m
+[31m-        self.name, self.ac, self.hp, sel.init = name, ac, hp, init[m
+[31m-[m
+[31m-        def getName():[m
+[32m+[m[32m    def __init__(self, name=None, ac=None, hp=None, cons=[], init=None, src_dict=None):[m
+[32m+[m[32m        self.name, self.ac, self.hp, self.cons, self.init = name, ac, hp, cons, init[m
+[32m+[m[32m        if src_dict != None:[m
+[32m+[m[32m            self.name, self.ac, self.hp, self.cons, self.init = src_dict["name"], src_dict[:ac], src_dict["hp"], src_dict["cons"], src_dict["init"][m
+[32m+[m[32m        def getName(self):[m
+             return self.name[m
+[31m-        def setName(name):[m
+[32m+[m[32m        def setName(self, name):[m
+             self.name = name[m
+[31m-            def getAC():[m
+[32m+[m[32m            def getAC(self):[m
+                 return self.ac[m
+[31m-            def setAC(ac):[m
+[32m+[m[32m            def setAC(self, ac):[m
+                 self.ac = ac[m
+[31m-            def getHP():[m
+[32m+[m[32m            def getHP(self):[m
+                 return self.hp[m
+[31m-            def setHP(hp):[m
+[32m+[m[32m            def setHP(self, hp):[m
+                 self.hp = hp[m
+[31m-                def getInit():[m
+[31m-                    return self.__init__[m
+\ No newline at end of file[m
+[32m+[m[32m                def getInit(self):[m
+[32m+[m[32m                    return self.__init__[m
+[32m+[m[32m        def get_conditions(self):[m
+[32m+[m[32m            return cons[m
+[32m+[m[32m        def set_conditions(self, cons):[m
+[32m+[m[32m            self.cons = cons[m
+[32m+[m[32m        def add_condition (self, con):[m
+[32m+[m[32m            self.cons.append(con)[m
+[32m+[m[32m        def remove_condition (self, con):[m
+[32m+[m[32m            self.cons.remove(con)[m
+[32m+[m[32m        def to_dict(self):[m
+[32m+[m[32m            return {"name": self.name, "ac": self.name, "hp": self.hp, "conditions": self.cons, "initiative": self.init}[m
+\ No newline at end of file[m
+[1mdiff --git a/dice_roller.py b/dice_roller.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..5fecc68[m
+[1m--- /dev/null[m
+[1m+++ b/dice_roller.py[m
+[36m@@ -0,0 +1,33 @@[m
+[32m+[m[32m"""[m
+[32m+[m[32mParses the die type and rolls the value according to input.[m
+[32m+[m[32m"""[m
+[32m+[m[32mimport random[m
+[32m+[m
+[32m+[m[32mclass DiceRoller:[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def roll(cls, qty, sides, mod):[m
+[32m+[m[32m        result = 0[m
+[32m+[m[32m        for i in range(qty):[m
+[32m+[m[32m            result += random.randint(1, sides)[m
+[32m+[m[32m        result += mod[m
+[32m+[m[32m        return result[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def roll_advantage(cls, qty, sides, mod):[m
+[32m+[m[32m        first_roll = cls.roll(qty, sides, mod)[m
+[32m+[m[32m        second_roll = cls.roll(qty, sides, mod)[m
+[32m+[m[41m    [m
+[32m+[m[32m        if first_roll >= second_roll:[m
+[32m+[m[32m            return first_roll[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            return second_roll[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def roll_adisadvantage(cls, qty, sides, mod):[m
+[32m+[m[32m        first_roll = cls.roll(qty, sides, mod)[m
+[32m+[m[32m        second_roll = cls.roll(qty, sides, mod)[m
+[32m+[m
+[32m+[m[32m        if first_roll <= second_roll:[m
+[32m+[m[32m            return first_roll[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            return second_roll[m
+[1mdiff --git a/diceroller.py b/diceroller.py[m
+[1mdeleted file mode 100644[m
+[1mindex b2cafe4..0000000[m
+[1m--- a/diceroller.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,22 +0,0 @@[m
+[31m-"""[m
+[31m-Parses the die type and rolls the value according to input.[m
+[31m-"""[m
+[31m-import random[m
+[31m-[m
+[31m-class DiceRoller:[m
+[31m-    def roll(qty=1, sides=20, mod=0):[m
+[31m-        result = 0[m
+[31m-        for i in range(qty):[m
+[31m-            result += random.randInt(1, sides)[m
+[31m-        result += mod[m
+[31m-        return result[m
+[31m-[m
+[31m-    def roll_advantage(qty=1, sides=20, mod=0):[m
+[31m-        first_roll = roll(qty, sides, mod)[m
+[31m-        second_roll = roll(qty, sides, mod)[m
+[31m-[m
+[31m-        if first_roll >= second_roll:[m
+[31m-            return first_roll[m
+[31m-        else:[m
+[31m-            return second_roll[m
+[31m-[m
+[1mdiff --git a/main.py b/main.py[m
+[1mindex 33cfe24..99a0827 100644[m
+[1m--- a/main.py[m
+[1m+++ b/main.py[m
+[36m@@ -2,13 +2,19 @@[m
+ Contains the game loop and user input processing logic.[m
+ """[m
+ [m
+[31m-import parser[m
+[32m+[m[32mfrom command_handler import CommandHandler[m
+ [m
+ def main():[m
+     consoleActive = True[m
+ [m
+[32m+[m[32m    print("Enter Commands: \n")[m
+     while consoleActive:[m
+         cmd = input()[m
+[32m+[m
+[32m+[m[32m        if cmd == "stop": # Move this to parser later as it causes Invalid Entry message.[m
+[32m+[m[32m            consoleActive = False[m
+[32m+[m
+[32m+[m[32m        CommandHandler.execute(cmd)[m
+         [m
+ if __name__ == "__main__":[m
+     main()[m
+\ No newline at end of file[m
+[1mdiff --git a/parser.py b/parser.py[m
+[1mindex 1325f3b..d46c606 100644[m
+[1m--- a/parser.py[m
+[1m+++ b/parser.py[m
+[36m@@ -2,20 +2,19 @@[m
+ Tokenizes user input and separates command types for commands.py.[m
+ """[m
+ [m
+[31m-import registry[m
+[32m+[m[32mfrom registry import Registry[m
+ [m
+ class Parser:[m
+[31m-    def parse(cmd):[m
+[31m-        tokens = cmd.split("")[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def parse(cls, cmd):[m
+[32m+[m[32m        tokens = cmd.split(" ")[m
+         type = ""[m
+ [m
+         if tokens[0] == "new" or tokens[0] == "del":[m
+                 type = "management"[m
+[31m-        elif tokens[0] == "roll":[m
+[32m+[m[32m        elif tokens[0] == "r":[m
+             type = "roll"[m
+[31m-        elif tokens[0] in registry.get_init_list():[m
+[32m+[m[32m        elif tokens[0] in Registry.get_init_list():[m
+             type = "attribute"[m
+[31m-        else:[m
+[31m-            type = "invalid"[m
+ [m
+[31m-            return tokens, type[m
+[32m+[m[32m        return tokens, type[m
+[1mdiff --git a/registry.py b/registry.py[m
+[1mindex e401b54..fa56b84 100644[m
+[1m--- a/registry.py[m
+[1m+++ b/registry.py[m
+[36m@@ -3,5 +3,37 @@[m [mContains the creature registry and methods to manipulate it.[m
+ """[m
+ [m
+ import creature[m
+[32m+[m[32mimport json[m
+ [m
+[31m-class Registry:[m
+\ No newline at end of file[m
+[32m+[m[32mclass Registry:[m
+[32m+[m[32m    init_list = [][m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def get_init_list(cls):[m
+[32m+[m[32m        return cls.init_list[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def add_item(cls, creature):[m
+[32m+[m[32m        cls.init_list.append(creature)[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def remove_item(cls, creature):[m
+[32m+[m[32m        cls.init_list.remove(creature)[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def reorder_list(cls):[m
+[32m+[m[32m        cls.init_list.sort()[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def save_initiative(cls, file_name):[m
+[32m+[m[32m        with open (f"save_files/{file_name}.json","w") as f:[m
+[32m+[m[32m            for i in cls.init_list:[m
+[32m+[m[32m                json.dump(i.to_dict(),f, indent = 2)[m
+[32m+[m
+[32m+[m[32m    @classmethod[m
+[32m+[m[32m    def load_initiative(cls, file_name):[m
+[32m+[m[32m        cls.init_list.clear()[m
+[32m+[m[32m        with open (f"save_files/{file_name}.json", "r") as f:[m
+[32m+[m[32m            dict_list = json.load(f)[m
+[32m+[m[32m        for d in dict_list:[m[41m     [m
+[32m+[m[32m                cls.init_list.append(creature(d))[m
+\ No newline at end of file[m

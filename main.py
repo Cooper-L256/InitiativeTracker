@@ -1,11 +1,9 @@
-"""
-Contains the game loop and user input processing logic.
-"""
-
 from command_handler import CommandHandler
+from parser import parse, tokenize
 
 def main():
     consoleActive = True
+    cmd_handler = CommandHandler()
 
     print("Enter Commands: \n")
     while consoleActive:
@@ -14,7 +12,8 @@ def main():
         if cmd == "stop": # Move this to parser later as it causes Invalid Entry message.
             consoleActive = False
 
-        CommandHandler.execute(cmd)
+        parsed_cmd, parsed_args = parse(tokenize(cmd))
+        cmd_handler.execute(parsed_cmd, parsed_args)
         
 if __name__ == "__main__":
     main()
