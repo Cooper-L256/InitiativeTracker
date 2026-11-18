@@ -7,9 +7,9 @@ def main():
     print("Enter Commands: \n")
 
     cmd = input()
-    parsed_cmd, parsed_args = parse(tokenize(cmd))
 
     while cmd != "stop":
+        parsed_cmd, parsed_args = parse(tokenize(cmd))
         cmd_handler.execute(parsed_cmd, parsed_args)
 
         cmd = input()
