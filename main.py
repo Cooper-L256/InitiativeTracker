@@ -3,9 +3,7 @@ from parser import parse, tokenize
 
 def main():
     cmd_handler = CommandHandler()
-
     print("Enter Commands: \n")
-
     cmd = input()
 
     while cmd != "stop":
