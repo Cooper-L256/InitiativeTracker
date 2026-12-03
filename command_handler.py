@@ -1,23 +1,20 @@
-from creature import Creature
-from registry import Registry
+from registry import initiative
+
 
 class CommandHandler:
-    def __init__(self):
-        self.init_registry = Registry()
-
-    def execute(self, cmd, args=None):
-        if cmd == "new":
+    def execute(self, cmd_name, args=None):
+        if cmd_name == "new":
             pass
-        elif cmd == "del":
+        elif cmd_name == "del":
             pass
-        elif cmd == "save":
+        elif cmd_name == "save":
             pass
-        elif cmd == "load":
+        elif cmd_name == "load":
             pass
-        elif cmd in self.init_registry.get_names():
+        elif cmd_name in initiative.get_names():
             pass
         else:
             try:
-                print(int(cmd))
+                print(int(cmd_name))
             except ValueError:
-                print("Invalid Input")
+                print("Invalid input")

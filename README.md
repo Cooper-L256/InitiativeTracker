@@ -3,15 +3,15 @@
 - [ ] command_handler.py
 - [x] creature.py
 - [x] dice_roller.py
-- [ ] main.py
-- [x] parser.py
+- [x] main.py
+- [ ] parser.py
 - [x] registry.py
 
 ## Commands
 
 Any integer value can be exchanged for a dice code in the format ([int: qty])d[int: sides](+/-[int: mod])
 
-stop
+quit
     
 ## Management Commands
 new [str: name]

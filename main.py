@@ -1,17 +1,19 @@
 from command_handler import CommandHandler
-from parser import parse, tokenize
+from parser import parse
+
 
 def main():
-    cmd_handler = CommandHandler()
+    handler = CommandHandler()
     print("Enter Commands: \n")
     cmd = input()
+    parsed_cmd_name, parsed_args = parse(cmd)
 
-    while cmd != "stop":
-        parsed_cmd, parsed_args = parse(tokenize(cmd))
-        cmd_handler.execute(parsed_cmd, parsed_args)
+    while parsed_cmd_name != "quit":
+        handler.execute(parsed_cmd_name, parsed_args)
 
         cmd = input()
-        parsed_cmd, parsed_args = parse(tokenize(cmd))
+        parsed_cmd_name, parsed_args = parse(cmd)
+
 
 if __name__ == "__main__":
     main()
