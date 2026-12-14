@@ -5,4 +5,4 @@ class Creature:
             self.name, self.ac, self.hp, self.cons, self.init = src_dict["name"], src_dict[:ac], src_dict["hp"], src_dict["cons"], src_dict["init"]
 
     def to_dict(self):
-        return {"name": self.name, "ac": self.name, "hp": self.hp, "conditions": self.cons, "initiative": self.init}
+        return {"name": self.name, "ac": self.ac, "hp": self.hp, "conditions": self.cons, "initiative": self.init}

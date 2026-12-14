@@ -1,33 +1,24 @@
-# Cooper's InitiativeTracker2
-## Progress
-- [ ] command_handler.py
-- [x] creature.py
-- [x] dice_roller.py
-- [x] main.py
-- [ ] parser.py
-- [x] registry.py
+# TTRPG Initiative Tracker v0.3.0
+
+## About
+
+A command-line combat tracker for TTRPGs such as Dungeons and Dragons.
+
+## Known issues
+- Dice codes parse within quotation marks
+- The initiative list does not print after standalone dice operations
 
 ## Commands
 
-Any integer value can be exchanged for a dice code in the format ([int: qty])d[int: sides](+/-[int: mod])
+| Command | Arguments | Function |
+|---------|-----------|----------|
+| `new` | `name` (required): creature name.<br>`-ac <integer>` (optional): armor class; defaults to `0`.<br>`-hp <integer>` (optional): hit points; defaults to `0`.<br>`-c <condition>` (optional, repeatable): condition to apply to the creature.<br>`-i <integer>` (optional): fixed initiative value; cannot be used with `-m`.<br>`-m <integer>` (optional): initiative modifier for a `1d20` roll; cannot be used with `-i`. If neither is supplied, initiative is rolled with no modifier. | Creates a creature and adds it to the initiative registry. The parser also accepts dice expressions such as `1d20+5` in place of integer values and strings within quotes ("") are parsed as one token. |
+| `del` | `name` (required): name of an existing creature. | Removes the named creature from the initiative registry. |
+| `save` | `file name` (required): name of the save file, without the `.json` extension. | Saves the current initiative registry to `save_files/<file name>.json`. |
+| `load` | `file name` (required): name of the save file, without the `.json` extension. | Replaces the current initiative registry with creatures loaded from `save_files/<file name>.json`. |
+| `quit` | None. | Exits the tracker without requiring or accepting arguments. |
+| Dice code | `[X]dY[+Z/-Z]` (required): `X` is an optional quantity, `Y` is the number of sides, and `Z` is an optional modifier. | Rolls the dice expression and prints the result. Dice codes can be used anywhere an integer value is accepted. |
 
-quit
-    
-## Management Commands
-new [str: name]
--i [int: initiative value]
--m [int: initiative modifier]
--hp [int: hit points]
--ac [int: armor class]
--c [str: condition]
-
-del [str: name]
-
-save [str: file name]
-
-load [str: file name]
-
-## Attribute Commands
-[str: name] | Prints full creature summary
-[str: name] {ac/con/hp/init} | Prints the corresponding value of each creature attribute
-[str: name] {ac/con/hp} {add/rem/set} [int/str: value/condition] | Adds, removes, or sets a value from a creature attribute.
+## Future Features
+- Command to query and alter existing creature attributes
+- Print creatures in initiative order

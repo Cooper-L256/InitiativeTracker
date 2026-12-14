@@ -1,18 +1,21 @@
-from command_handler import CommandHandler
-from parser import parse
+from command_handler import execute
+from parser import InvalidInputError, parse
+from registry import initiative
 
 
 def main():
-    handler = CommandHandler()
     print("Enter Commands: \n")
-    cmd = input()
-    parsed_cmd_name, parsed_args = parse(cmd)
-
-    while parsed_cmd_name != "quit":
-        handler.execute(parsed_cmd_name, parsed_args)
-
+    while True:
         cmd = input()
-        parsed_cmd_name, parsed_args = parse(cmd)
+        try:
+            parsed_cmd_name, parsed_args = parse(cmd)
+            if parsed_cmd_name == "quit":
+                break
+            execute(parsed_cmd_name, parsed_args)
+        except InvalidInputError as error:
+            print(f"Invalid input: {error}")
+
+        initiative.display_registry()
 
 
 if __name__ == "__main__":

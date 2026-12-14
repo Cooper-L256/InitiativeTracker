@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Goblin 1",
+    "ac": 10,
+    "hp": 14,
+    "conditions": [],
+    "initiative": 9
+  },
+  {
+    "name": "Goblin 2",
+    "ac": 10,
+    "hp": 12,
+    "conditions": [
+      "Stunned"
+    ],
+    "initiative": 5
+  },
+  {
+    "name": "Orc",
+    "ac": 15,
+    "hp": 22,
+    "conditions": [],
+    "initiative": 18
+  }
+]

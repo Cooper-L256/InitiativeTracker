@@ -1,5 +1,4 @@
 import random
-import re
 
 
 def roll(roll_cmd):
@@ -8,15 +7,19 @@ def roll(roll_cmd):
     sides = int(roll_cmd.group(2))
     mod = int(roll_cmd.group(3)) if roll_cmd.group(3) else 0
 
-    if qty < 1 or sides < 1:
-        return "Invalid"
+    for i in range(qty):
+        result += random.randint(1, sides)
+
+    result += mod
+
+    return str(result)
+
+
+def roll_direct(qty, sides, mod):
+    result = 0
 
     for i in range(qty):
         result += random.randint(1, sides)
-    
     result += mod
 
-    if result < 0:
-        return "Invalid"
-
-    return str(result)
+    return result
