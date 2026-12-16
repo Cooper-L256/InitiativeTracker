@@ -1,15 +1,16 @@
-# TTRPG Initiative Tracker v0.3.1
+# TTRPG Initiative Tracker v0.3.2
 
 ## About
 
 A command-line combat tracker for TTRPGs such as Dungeons and Dragons.
 
-## Changelog v0.3.1
-- New creatures are now inserted in initiative order
+## Changelog v0.3.2
+- Fixed an issue where loading a file would clear the initiative even when an invalid file name is entered
+- Tested an issue where the initiative list would not buffer after dice rolls, but concluded it was just an issue with the VSCode terminal
+- Updated documentation
 
 ## Known issues
 - Dice codes parse within quotation marks
-- The initiative list does not print after a standalone dice operation until another is entered, clearing the buffer
 
 ## Commands
 
