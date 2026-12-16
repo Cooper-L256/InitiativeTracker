@@ -31,12 +31,12 @@ class Registry:
 
     def load_initiative(self, file_name):
         try:
-            self.init_list.clear()
             with open(f"save_files/{file_name}.json", "r") as f:
                 dict_list = json.load(f)
         except FileNotFoundError:
              print("File not found")
              return
+        self.init_list.clear()
         for d in dict_list:     
                 self.init_list.append(Creature(d["name"], d["ac"], d["hp"], d["conditions"], d["initiative"]))
 
