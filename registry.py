@@ -6,6 +6,14 @@ class Registry:
     def __init__(self):
         self.init_list = []
 
+    def add(self, c: Creature):
+        for i in range(len(self.init_list)):
+            if c.init > self.init_list[i].init:
+                self.init_list.insert(i, c)
+                return
+
+        self.init_list.append(c)
+
     def get_names(self):
         names = []
 

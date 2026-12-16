@@ -1,12 +1,15 @@
-# TTRPG Initiative Tracker v0.3.0
+# TTRPG Initiative Tracker v0.3.1
 
 ## About
 
 A command-line combat tracker for TTRPGs such as Dungeons and Dragons.
 
+## Changelog v0.3.1
+- New creatures are now inserted in initiative order
+
 ## Known issues
 - Dice codes parse within quotation marks
-- The initiative list does not print after standalone dice operations
+- The initiative list does not print after a standalone dice operation until another is entered, clearing the buffer
 
 ## Commands
 
@@ -21,4 +24,3 @@ A command-line combat tracker for TTRPGs such as Dungeons and Dragons.
 
 ## Future Features
 - Command to query and alter existing creature attributes
-- Print creatures in initiative order

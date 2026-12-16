@@ -14,7 +14,7 @@ def create_creature(args):
     else:
         init = args[4]
 
-    initiative.init_list.append(Creature(name, ac, hp, cons, init))
+    initiative.add(Creature(name, ac, hp, cons, init))
 
 def execute(cmd_name, args):
     if cmd_name == "new":
