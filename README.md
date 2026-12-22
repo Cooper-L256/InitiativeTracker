@@ -18,7 +18,8 @@ A command-line combat tracker for TTRPGs such as Dungeons and Dragons.
 ## Known issues
 - Dice codes parse within quotation marks
 - Updating initiative scores does not update list order.
-- Creatures can be named valid commands, which causes them to be unable to be queried or operated on.
+- Creatures can be named valid commands
+- Creatures can have duplicate names
 
 ## Commands
 
