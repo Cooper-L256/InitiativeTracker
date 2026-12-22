@@ -65,6 +65,52 @@ def parse_create(tokens):
     return [name, ac, hp, cons, init, mod]
 
 
+def parse_creature_operations(tokens):
+    queryable_flags = {"-ac", "-hp", "-c", "-i"}
+    modifiable_flags = {"-ac", "-hp", "-i"}
+    seen_flags = []
+    operations = []
+    values = []
+
+    i = 0
+    while i < len(tokens):
+        flag = tokens[i]
+        if flag not in queryable_flags:
+            raise InvalidInputError(f"unexpected token '{flag}'")
+        if flag in seen_flags:
+            raise InvalidInputError(f"flag '{flag}' may only be used once")
+
+        seen_flags.append(flag)
+        if i + 1 < len(tokens) and tokens[i + 1] not in queryable_flags:
+            if flag not in modifiable_flags:
+                raise InvalidInputError(f"flag '{flag}' cannot be modified")
+            value = tokens[i + 1]
+            if value.isdecimal():
+                operation = "set"
+                number = int(value)
+            elif value.startswith("+") and value[1:].isdecimal():
+                operation = "add"
+                number = int(value[1:])
+            elif value.startswith("-") and value[1:].isdecimal():
+                operation = "sub"
+                number = int(value[1:])
+            else:
+                raise InvalidInputError(
+                    f"flag '{flag}' must be followed by an integer, optionally prefixed with '+' or '-'"
+                )
+
+            operations.append(operation)
+            values.append(number)
+            i += 2
+        else:
+            i += 1
+
+    if values and len(seen_flags) != len(values):
+        raise InvalidInputError("Cannot query and alter a statistic in the same command")
+
+    return [seen_flags, operations, values]
+
+
 def parse(cmd):
     try:
         tokens = shlex.split(parse_rolls(cmd))
@@ -72,12 +118,14 @@ def parse(cmd):
         raise InvalidInputError("Unmatched quotes")
     if not tokens:
         raise InvalidInputError("command cannot be empty")
-    cmd_name = tokens.pop(0).lower()
+    cmd_name = tokens.pop(0)
 
     args = []
 
     if cmd_name == "new":
         args = parse_create(tokens)
+    elif cmd_name in initiative.get_names():
+        args = parse_creature_operations(tokens) if tokens else []
     else:
         args = tokens
 

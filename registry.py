@@ -22,6 +22,9 @@ class Registry:
 
         return names
 
+    def get_from_name(self, name):
+         return self.init_list[self.get_names().index(name)]
+
     def save_initiative(self, file_name):
         output_list = []
         with open(f"save_files/{file_name}.json", "w") as f:
@@ -42,11 +45,6 @@ class Registry:
 
     def display_registry(self):
         for creature in self.init_list:
-            if len(creature.cons) > 0:
-                for condition in creature.cons:
-                    print(condition + " ", end="")
-
-            print(creature.name + " AC" + str(creature.ac) + " HP" + str(creature.hp))
-
+             creature.print_brief_summary()
 
 initiative = Registry()
